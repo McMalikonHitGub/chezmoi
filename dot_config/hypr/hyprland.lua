@@ -8,6 +8,11 @@ require("config/binds")
 require("config/monitors")
 require("config/animations")
 require("config/input")
+require("config/qsbinds")
+require("layouts/grid")
+require("layouts/columns")
+require("layouts/spiral")
+require("layouts/manual")
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
