@@ -30,7 +30,7 @@ Singleton {
         }
     }
     Timer {
-        interval: 1000*60
+        interval: 1000*60*5
         running: true
         repeat: true
         onTriggered: batperc.running=true

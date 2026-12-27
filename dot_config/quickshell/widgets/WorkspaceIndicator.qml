@@ -10,7 +10,6 @@ ShellRoot {
 
 PanelWindow {
     id: floatingWindow
-    BackgroundEffect.blurRegion: Region { item: floatingWindow.contentItem } 
     required property var modelData
     screen: modelData
 
@@ -24,8 +23,8 @@ PanelWindow {
         bottom:     Themes.barheight
     }
 
-    implicitWidth:  Screen.height/20
-    implicitHeight: implicitWidth
+    implicitWidth:  50
+    implicitHeight: 50
 
 
     color: "transparent"
@@ -35,10 +34,10 @@ PanelWindow {
 
     mask: Region{}
     Rectangle {
-        id: rect
         anchors.fill: parent
-        color: Themes.widgetcolor
-        border.width: 1 //Themes.borderwidth 
+        color: "black"
+        opacity: 0.3
+        border.width: Themes.borderwidth
         border.color: Themes.bordercolor
         radius: Themes.radius
         Text {
@@ -48,8 +47,7 @@ PanelWindow {
                 let monitor = Hyprland.monitorFor(modelData)
                 return monitor.activeWorkspace ? monitor.activeWorkspace.id : ""
             }
-            font.pixelSize: floatingWindow.implicitWidth/2
-            font.family: Themes.font[Themes.theme_number]
+            font.pixelSize: 20
         }
     }
 }

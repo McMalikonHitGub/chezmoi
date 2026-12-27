@@ -11,8 +11,8 @@ import qs.singletons
 FloatingWidget {
     id: root
     visible: Visible.wlogout
-    margins.right: 0//Position.wlogout 
-    //width: parent.width - margins.left 
+    margins.left: Position.wlogout
+    width: 100
     property list<var> placeholder: [
         {
             text: "shutdown",
@@ -32,12 +32,12 @@ FloatingWidget {
             TextWidget {
                 required property var modelData
                 inhalt: modelData.text
+                width: root.width
+                height: root.height/root.placeholder.length
                 function click() {
                     proc.running = true
                     Visible.wlogout = false
                 }
-                height: root.height/placeholder.length
-                width: root.width
                 Process {
                     id: proc
                     command: modelData.command

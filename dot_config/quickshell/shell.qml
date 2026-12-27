@@ -6,7 +6,6 @@ import QtQuick.Layouts
 import qs.widgets
 import qs.themes
 import qs.floatings
-import qs.menu
 
 Scope {
     Variants {
@@ -27,7 +26,13 @@ Scope {
     }
     WorkspaceIndicator {}
     Menu{}
-    FloatingBar{}
+    SuperWorkspaceSwitcher{}
+    Cpu{}
+    Ram{}
+    Net{}
+    Audio{}
+    Wlogout{}
+
 
     Component {
         id: theme_1

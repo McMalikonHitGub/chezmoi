@@ -2,13 +2,10 @@ import Quickshell
 import QtQuick
 import qs.singletons
 import qs.themes
-//test
 
 Rectangle {
     id: root
-    required property string inhalt
-    property string textcolor: Themes.textcolor
-    property real fontsize: 14
+    required property string    inhalt
     property bool hovered:      mouse.containsMouse      
     function enter() {}
     function exit() {}
@@ -34,8 +31,8 @@ Rectangle {
         anchors.centerIn:   parent
         id:                 text
         font.family:        Themes.font[Themes.theme_number]
-        font.pixelSize:     fontsize
-        color:              textcolor
+        font.pixelSize:     14
+        color:              Themes.textcolor
         text:               root.inhalt
     }
 

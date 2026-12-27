@@ -9,14 +9,13 @@ PanelWindow {
     id: root
     anchors {
         top: true
-        right: true
+        left: true
     }
     color:"transparent"
-    BackgroundEffect.blurRegion: Region { item: root.contentItem }
     
     Rectangle {
         anchors.fill:   parent
-        border.width:   1//Themes.borderwidth
+        border.width:   Themes.borderwidth
         border.color:   Themes.bordercolor
         color:          Themes.widgetcolor
         radius:         Themes.radius

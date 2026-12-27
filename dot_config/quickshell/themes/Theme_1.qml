@@ -7,12 +7,11 @@ import QtQuick.Layouts
 import qs.themes
 import qs.widgets
 import qs.singletons
-import qs.floatings
+
 PanelWindow {
-    id: root
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+    id:bar
     color: "transparent"
-    BackgroundEffect.blurRegion: Region { item: root.contentItem }
 
     margins{
         right: 0
@@ -30,8 +29,8 @@ PanelWindow {
 
     implicitHeight: Themes.barheight
 
-    SuperWorkspaces{}
-    Clock{}
+    Stats{}
+    SuperWorkspaces{anchors.centerIn: parent}
     RightWidgets{
         id:rightwid 
         x: custom_x

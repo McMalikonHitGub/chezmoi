@@ -11,6 +11,7 @@ TextWidget {
 
 
     function click() {
+        mute.running = true
         Visible.sound = !Visible.sound
         Position.sound = root.parent.x + root.x
     }
