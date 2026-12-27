@@ -9,9 +9,8 @@ Row {
     Network{id:net}
     Sound{id:sou}
     Brightness{id:bri}
-    Clock{id:clo}
     Wlogout{id:wlo}
-    property real custom_x:     parent.width - bat.width - net.width - sou.width -bri.width - clo.width - wlo.width - 5*Themes.gap
+    property real custom_x:     parent.width - bat.width - net.width - sou.width - bri.width - wlo.width - 5*Themes.gap
     property int custom_y:      (Themes.barheight - height)/2
     property int wlogout_pos:   custom_x+wlo.x
     property int network_pos:   custom_x+net.x

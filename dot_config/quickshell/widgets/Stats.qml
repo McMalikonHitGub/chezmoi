@@ -19,19 +19,41 @@ Rectangle {
 
     property var programs: [
         {
-            program:        "cpu",
-            icon:       "",
+            program:    ["kitty"],
+            icon:       "",
+            color:      "#27F5EB"
+        },{
+            program:    ["dolphin"],
+            icon:       "",
+            color:      "#FFFFFF"
+        },{
+            program:    ["firefox"],
+            icon:       "󰈹",
+            color:      "#F07100"
+        },{
+            program:    ["code"],
+            icon:       "",
+            color:      "#0018F0"
+        },{
+            program:    ["obsidian"],
+            icon:       "",
+            color:      "#C000F0"
+        },{
+            program:    ["inkscape"],
+            icon:       "",
             color:      "white"
-        },
-        {
-            program:    "ram",
-            icon:       "",
-            color:      "white"
-        },
-        {
-            program:    "update",
-            icon:       "󰚰",
-            color:      "white"
+        },{
+            program:    ["discord"],
+            icon:       "",
+            color:      "#5959F7"
+        },{
+            program:    ["steam"],
+            icon:       "",
+            color:      "#C7C7D1"
+        },{
+            program:    ["spotify-launcher"],
+            icon:       "",
+            color:      "#18B828"
         }
     ]
     Row {
@@ -42,7 +64,7 @@ Rectangle {
 
         TextWidget {
             visible: true
-            inhalt: "󰣇"
+            inhalt: ""
         }
 
         Repeater {
@@ -54,31 +76,19 @@ Rectangle {
                 property bool vis
                 inhalt:             modelData.icon
                 visible:            mouse.hovered ? vis : false
+                textcolor:          modelData.color
+                fontsize:           18
                 property string visible_changer: modelData.program
 
+                Process {
+                    id: run_app
+                    command: modelData.program
+                }
+
                 function click() {
-                    console.log(w.x)
-                    if (modelData.program == "cpu") {
-                        Visible.cpu = !Visible.cpu
-                    } else if (modelData.program == "ram") {
-                        Visible.ram = ! Visible.ram
-                    } else if (modelData.program == "update") {
-                        Visible.update = !Visible.update
-                    }
+                    run_app.running = true
                 }
-                
-                Connections {
-                    target:         mouse
-                    function onHoveredChanged() {
-                        if (modelData.program == "cpu") {
-                            Position.cpu=w.x
-                        } else if (modelData.program == "ram") {
-                            Position.ram=w.x
-                        } else if (modelData.program == "update") {
-                            Position.update=w.x
-                        }
-                    }
-                }
+
                 Connections {
                     target: mouse
                     function onHoveredChanged() {
@@ -94,7 +104,7 @@ Rectangle {
 
                 Timer {
                     id:             visTimer
-                    interval:       index*100
+                    interval:       index*70
                     repeat:         false
                     running:        mouse.hovered
                     onTriggered: {

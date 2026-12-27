@@ -1,0 +1,24 @@
+{
+	"Themes": {
+        "icon": "Themes 󰍄",
+        "content": {
+		    "Name of Theme 1": "chill",
+		    "Name of Theme 2": "fresh",
+		    "Name of Theme 3": "warm"
+	    }
+    },
+    "Ethernet": {
+        "icon": " Ethernet 󰑩",
+        "content": {
+        }
+	},
+    "Wallpaper": {
+        "icon": "Wallpaper 󰋩",
+        "content": {
+        }
+	}
+}
+
+
+
+

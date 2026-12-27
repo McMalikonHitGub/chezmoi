@@ -7,10 +7,9 @@ import qs.themes
 
 TextWidget {
     id: root
-    inhalt:         "wlogout"
-    width: 100
+    inhalt:         Themes.wlogoutwidget_icon[Themes.theme_number]
     function click() {
         Visible.wlogout     = !Visible.wlogout
-        Position.wlogout    = parent.x + root.x
+        Position.wlogout    = 0// Screen.width parent.x + root.x
     }
 }
