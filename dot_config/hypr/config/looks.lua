@@ -30,7 +30,7 @@ hl.config({
         shadow = {
             enabled     = false,
             range       = 1,
-            render_power=1,
+            render_power= 1,
             color       = "rgba(0,0,0,1)",
         },
         blur = {

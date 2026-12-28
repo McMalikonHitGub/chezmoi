@@ -1,34 +1,26 @@
--- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-
 require("config/programs")
 require("config/autostart")
 require("config/env")
 require("config/looks")
 require("config/binds")
 require("config/monitors")
+require("config/qsbinds")
 require("config/animations")
 require("config/input")
-require("config/qsbinds")
-require("layouts/grid")
-require("layouts/columns")
-require("layouts/spiral")
-require("layouts/manual")
--- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
--- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
+require("layouts.columns")
+require("layouts.grid")
 hl.config({
     dwindle = {
         preserve_split = true, -- You probably want this
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
 hl.config({
     master = {
         new_status = "master",
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
 hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
