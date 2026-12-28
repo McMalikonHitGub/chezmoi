@@ -10,20 +10,19 @@ import qs.themes
 Row {
     id: root
     spacing: Themes.gap
-    anchors.centerIn: parent
 
 
     property var superworkspaces: [
         {
-            name:       "󰬘",
+            name:       "_",
             workspaces: [1,2,3,4,5,6,7,8,9,10]
         },
         {
-            name:       "󰑴",
+            name:       "_",
             workspaces: [11,12,13,14,15,16,17,18,19,20]
         },
         {
-            name:       "",
+            name:       "_",
             workspaces: [21,22,23,24,25,26,27,28,29,30]
         }
     ]
@@ -62,7 +61,7 @@ Row {
                         activesuperworkspace = index
                     }
 
-                    visible: index == activesuperworkspace ? true : mouse.hovered
+                    visible: false//index == activesuperworkspace ? true : mouse.hovered
                     Behavior on visible {
                         NumberAnimation {
                             duration: 100
@@ -133,7 +132,7 @@ Row {
                     anchors.centerIn: parent
                     Text {
                         id: lol
-                        text: modelData
+                        text: !isaworkspace ? "" : ""//modelData
                         color: w.isActive ? Themes.textcolor : Themes.workspaceinactivecolor
                         font.family: Themes.font[Themes.theme_number]
                         font.pointSize: 10

@@ -8,8 +8,9 @@ import qs.singletons
 
 
 FloatingWidget {
+    id: root
     visible: Visible.net
-    margins.left: Position.net
+    margins.right: Visible.wlogout ? (Visible.sound ? 2 * root.width : root.width) : Visible.sound ? root.width : 0 
     Text {
         text: "NET"
     }
